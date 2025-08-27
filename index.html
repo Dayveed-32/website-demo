@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduManage</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="students">
+                    <i class="fas fa-users"></i> Students
+                </button>
+                <button class="nav-btn" data-tab="teachers">
+                    <i class="fas fa-chalkboard-teacher"></i> Teachers
+                </button>
+                <button class="nav-btn" data-tab="classes">
+                    <i class="fas fa-book"></i> Classes
+                </button>
+                <button class="nav-btn" data-tab="grades">
+                    <i class="fas fa-chart-bar"></i> Grades
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3 id="total-students">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div class="stat-info">
+                            <h3 id="total-teachers">0</h3>
+                            <p>Total Teachers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <div class="stat-info">
+                            <h3 id="total-classes">0</h3>
+                            <p>Total Classes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <h3 id="average-grade">0</h3>
+                            <p>Average Grade</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <ul id="activity-list">
+                        <li>Welcome to EduManage School System!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Students Tab -->
+            <div id="students" class="tab-content">
+                <div class="section-header">
+                    <h2>Students Management</h2>
+                    <button class="btn btn-primary" onclick="openModal('student-modal')">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="student-search" placeholder="Search students...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="table-container">
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teachers Tab -->
+            <div id="teachers" class="tab-content">
+                <div class="section-header">
+                    <h2>Teachers Management</h2>
+                    <button class="btn btn-primary" onclick="openModal('teacher-modal')">
+                        <i class="fas fa-plus"></i> Add Teacher
+                    </button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="teacher-search" placeholder="Search teachers...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="table-container">
+                    <table id="teachers-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Subject</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachers-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Classes Tab -->
+            <div id="classes" class="tab-content">
+                <div class="section-header">
+                    <h2>Classes Management</h2>
+                    <button class="btn btn-primary" onclick="openModal('class-modal')">
+                        <i class="fas fa-plus"></i> Add Class
+                    </button>
+                </div>
+
+                <div class="classes-grid" id="classes-grid">
+                </div>
+            </div>
+
+            <!-- Grades Tab -->
+            <div id="grades" class="tab-content">
+                <div class="section-header">
+                    <h2>Grades Management</h2>
+                    <button class="btn btn-primary" onclick="openModal('grade-modal')">
+                        <i class="fas fa-plus"></i> Add Grade
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Student</h3>
+                <span class="close" onclick="closeModal('student-modal')">×</span>
+            </div>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Name:</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-age">Age:</label>
+                    <input type="number" id="student-age" min="5" max="25" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-class">Class:</label>
+                    <select id="student-class" required>
+                        <option value="">Select Class</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email:</label>
+                    <input type="email" id="student-email" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('student-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Modal -->
+    <div id="teacher-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Teacher</h3>
+                <span class="close" onclick="closeModal('teacher-modal')">×</span>
+            </div>
+            <form id="teacher-form">
+                <div class="form-group">
+                    <label for="teacher-name">Name:</label>
+                    <input type="text" id="teacher-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-subject">Subject:</label>
+                    <input type="text" id="teacher-subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-email">Email:</label>
+                    <input type="email" id="teacher-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-phone">Phone:</label>
+                    <input type="tel" id="teacher-phone" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('teacher-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Class Modal -->
+    <div id="class-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Class</h3>
+                <span class="close" onclick="closeModal('class-modal')">×</span>
+            </div>
+            <form id="class-form">
+                <div class="form-group">
+                    <label for="class-name">Class Name:</label>
+                    <input type="text" id="class-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="class-teacher">Teacher:</label>
+                    <select id="class-teacher" required>
+                        <option value="">Select Teacher</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="class-capacity">Capacity:</label>
+                    <input type="number" id="class-capacity" min="1" max="50" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('class-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Class</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grade Modal -->
+    <div id="grade-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Grade</h3>
+                <span class="close" onclick="closeModal('grade-modal')">×</span>
+            </div>
+            <form id="grade-form">
+                <div class="form-group">
+                    <label for="grade-student">Student:</label>
+                    <select id="grade-student" required>
+                        <option value="">Select Student</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade-subject">Subject:</label>
+                    <input type="text" id="grade-subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="grade-score">Grade:</label>
+                    <input type="number" id="grade-score" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="grade-date">Date:</label>
+                    <input type="date" id="grade-date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('grade-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Grade</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
